@@ -418,7 +418,7 @@ const SITE = {
       const frameH = ph.clientHeight, w = ph.clientWidth;
       const travel = Math.max(0, (w * img.naturalHeight) / img.naturalWidth - frameH);
       ph.style.setProperty('--travel', travel.toFixed(1));
-      ph.style.setProperty('--dur', `${Math.min(14, Math.max(4, (travel / Math.max(1, frameH)) * 1.25)).toFixed(2)}s`);
+      ph.style.setProperty('--dur', `${Math.min(30, Math.max(4, (travel / Math.max(1, frameH)) * 1.25)).toFixed(2)}s`);
     };
     const loadPhone = (ph, done) => {
       if (ph.dataset.video) {
