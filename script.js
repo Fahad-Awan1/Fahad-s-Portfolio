@@ -489,40 +489,39 @@ const SITE = {
     document.querySelectorAll('.marquee, .feedbackMarquee').forEach((m) => mio.observe(m));
   }
 
-  // Video testimonials: silent preview on hover, full video with sound in a dialog
-  const vidCards = document.querySelectorAll('.testimonialMedia[data-video]');
-  if (vidCards.length) {
-    const dlg = document.createElement('dialog');
-    dlg.className = 'videoModal';
-    dlg.setAttribute('aria-label', 'Client video review');
-    dlg.innerHTML = '<button class="videoModalClose" type="button" aria-label="Close video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><video controls playsinline preload="metadata"></video>';
-    document.body.append(dlg);
-    const player = dlg.querySelector('video');
-    dlg.querySelector('.videoModalClose').addEventListener('click', () => dlg.close());
-    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener('close', () => { player.pause(); player.removeAttribute('src'); player.load(); });
-    vidCards.forEach((card) => {
-      card.addEventListener('click', () => {
-        if (card._prev) { card._prev.pause(); card.classList.remove('previewing'); }
-        player.poster = card.querySelector('img').currentSrc;
-        player.src = card.dataset.video;
-        dlg.showModal();
-        const p = player.play(); if (p && p.catch) p.catch(() => {});
-      });
-      if (!finePointer || reduceMotion) return;
-      card.addEventListener('pointerenter', () => {
-        if (!card._prev) {
-          const v = document.createElement('video');
-          v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
-          v.setAttribute('aria-hidden', 'true'); v.src = card.dataset.preview || card.dataset.video;
-          v.addEventListener('playing', () => { if (card.matches(':hover')) card.classList.add('previewing'); });
-          card.querySelector('img').after(v); card._prev = v;
-        }
-        const p = card._prev.play(); if (p && p.catch) p.catch(() => {});
-      });
-      card.addEventListener('pointerleave', () => { if (card._prev) { card._prev.pause(); card.classList.remove('previewing'); } });
+  // Video testimonials: silent preview on hover, plays in place with sound on click
+  const vidCards = [...document.querySelectorAll('.testimonialMedia[data-video]')];
+  vidCards.forEach((card) => {
+    const btn = card.querySelector('.testimonialPlay');
+    btn.addEventListener('click', () => {
+      if (card._prev) { card._prev.pause(); card.classList.remove('previewing'); }
+      if (!card._vid) {
+        const v = document.createElement('video');
+        v.className = 'testimonialVideo'; v.controls = true; v.playsInline = true; v.preload = 'auto';
+        v.poster = card.querySelector('img').currentSrc; v.src = card.dataset.video;
+        v.setAttribute('aria-label', btn.getAttribute('aria-label').replace(/^Play the /, ''));
+        v.addEventListener('play', () => vidCards.forEach((c) => { if (c !== card && c._vid) c._vid.pause(); }));
+        v.addEventListener('ended', () => { card.classList.remove('is-playing'); v.currentTime = 0; btn.focus({ preventScroll: true }); });
+        card.append(v); card._vid = v;
+      }
+      card.classList.add('is-playing');
+      const p = card._vid.play(); if (p && p.catch) p.catch(() => {});
+      card._vid.focus({ preventScroll: true });
     });
-  }
+    if (!finePointer || reduceMotion) return;
+    card.addEventListener('pointerenter', () => {
+      if (card.classList.contains('is-playing')) return;
+      if (!card._prev) {
+        const v = document.createElement('video');
+        v.className = 'testimonialPreview'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+        v.setAttribute('aria-hidden', 'true'); v.src = card.dataset.preview || card.dataset.video;
+        v.addEventListener('playing', () => { if (card.matches(':hover') && !card.classList.contains('is-playing')) card.classList.add('previewing'); });
+        card.querySelector('img').after(v); card._prev = v;
+      }
+      const p = card._prev.play(); if (p && p.catch) p.catch(() => {});
+    });
+    card.addEventListener('pointerleave', () => { if (card._prev) { card._prev.pause(); card.classList.remove('previewing'); } });
+  });
 
   // Scroll reveal
   const revealables = document.querySelectorAll('[data-reveal]');
