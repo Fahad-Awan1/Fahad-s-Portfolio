@@ -11,12 +11,23 @@ const SITE = {
     notifyTemplate: 'template_sxfndpb', // Template that emails YOU about the new enquiry
     replyTemplate: 'template_b1wzk7f', // Template that sends the customer the welcome + confirmation
   },
+  // Ad and analytics tracking. Leave empty to keep the site tracking-free (no cookie banner appears).
+  // Tags load only after a visitor clicks "Accept" in the cookie banner.
+  tracking: {
+    googleTagId: '', // Google Analytics 4 "G-XXXXXXX" or Google Ads "AW-XXXXXXXXX"
+    googleAdsId: '', // Google Ads "AW-XXXXXXXXX", if googleTagId above is the Analytics ID
+    adsLeadConversion: '', // Google Ads conversion for form enquiries, e.g. "AW-XXXXXXXXX/AbCdEfGh"
+    adsContactConversion: '', // Google Ads conversion for WhatsApp / email clicks
+    metaPixelId: '', // Meta (Facebook/Instagram) Pixel ID, digits only
+  },
 };
 
 (() => {
   // Resolve links relative to this script so pages in sub-folders (projects/) work too
   const base = new URL('.', document.currentScript.src).href;
   const url = (path) => base + path;
+  const T = SITE.tracking || {};
+  const trackingOn = !!(T.googleTagId || T.googleAdsId || T.metaPixelId);
   const page = document.body.dataset.page;
   const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
   const links = [
@@ -82,6 +93,8 @@ const SITE = {
             </nav>
             <nav class="footerNav" aria-label="Footer">
               ${links.map(([key, label]) => `<a href="${url(key + '.html')}">${label}</a>`).join('')}
+              <a href="${url('privacy.html')}">Privacy</a>
+              ${trackingOn ? '<button class="footerCookies" type="button" data-cookie-settings>Cookie settings</button>' : ''}
             </nav>
             <a class="footerTop" href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
           </footer>
@@ -121,6 +134,78 @@ const SITE = {
     document.addEventListener('click', (e) => { if (!card.hidden && !wa.contains(e.target)) toggle(false); });
   }
   document.querySelectorAll('[data-email-link]').forEach((a) => { a.href = `mailto:${SITE.email}${a.dataset.emailLink}`; });
+
+  // ---------- Consent-based tracking: Google tag and Meta Pixel load only after "Accept" ----------
+  const CONSENT_KEY = 'cookieConsent';
+  let tagsLoaded = false;
+  const loadTags = () => {
+    if (tagsLoaded) return;
+    tagsLoaded = true;
+    const gid = T.googleTagId || T.googleAdsId;
+    if (gid) {
+      const s = document.createElement('script');
+      s.async = true; s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gid)}`;
+      document.head.append(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function gtag() { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', gid);
+      if (T.googleAdsId && T.googleAdsId !== gid) window.gtag('config', T.googleAdsId);
+    }
+    if (T.metaPixelId) {
+      const f = window;
+      if (!f.fbq) {
+        const n = f.fbq = function fbq() { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+        f._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+        const s = document.createElement('script');
+        s.async = true; s.src = 'https://connect.facebook.net/en_US/fbevents.js';
+        document.head.append(s);
+      }
+      f.fbq('init', String(T.metaPixelId));
+      f.fbq('track', 'PageView');
+    }
+  };
+  // kind: 'lead' (form enquiry) or 'contact' (WhatsApp / email click)
+  const track = (kind, method) => {
+    if (!tagsLoaded) return;
+    if (window.gtag) {
+      window.gtag('event', kind === 'lead' ? 'generate_lead' : 'contact', method ? { method } : {});
+      const conversion = kind === 'lead' ? T.adsLeadConversion : T.adsContactConversion;
+      if (conversion) window.gtag('event', 'conversion', { send_to: conversion });
+    }
+    if (window.fbq) window.fbq('track', kind === 'lead' ? 'Lead' : 'Contact');
+  };
+  if (trackingOn) {
+    const bar = document.createElement('div');
+    bar.className = 'cookieBar';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Cookie choices');
+    bar.hidden = true;
+    bar.innerHTML = `<p>I use cookies to measure visits and see which ads bring enquiries, only if you agree. <a href="${url('privacy.html#cookies')}">Privacy policy</a></p><div class="cookieActions"><button type="button" data-consent="denied">Decline</button><button type="button" data-consent="granted">Accept</button></div>`;
+    document.body.append(bar);
+    const clearTrackingCookies = () => document.cookie.split(';').map((c) => c.split('=')[0].trim())
+      .filter((name) => /^(_ga|_gid|_gcl|_fbp|_fbc)/.test(name))
+      .forEach((name) => { [location.hostname, '.' + location.hostname.split('.').slice(-2).join('.')].forEach((d) => { document.cookie = `${name}=; Max-Age=0; path=/; domain=${d}`; }); document.cookie = `${name}=; Max-Age=0; path=/`; });
+    bar.addEventListener('click', (e) => {
+      const choice = e.target.closest('[data-consent]')?.dataset.consent;
+      if (!choice) return;
+      const was = localStorage.getItem(CONSENT_KEY);
+      localStorage.setItem(CONSENT_KEY, choice);
+      bar.hidden = true;
+      if (choice === 'granted') loadTags();
+      else if (was === 'granted') { clearTrackingCookies(); location.reload(); }
+    });
+    document.querySelectorAll('[data-cookie-settings]').forEach((b) => b.addEventListener('click', () => { bar.hidden = false; bar.querySelector('[data-consent="granted"]').focus(); }));
+    const stored = localStorage.getItem(CONSENT_KEY);
+    if (stored === 'granted') loadTags();
+    else if (!stored) bar.hidden = false;
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href]');
+      if (!a) return;
+      if (/wa\.me\//.test(a.href)) track('contact', 'whatsapp');
+      else if (a.href.startsWith('mailto:')) track('contact', 'email');
+    });
+  }
 
   const header = document.querySelector('.header');
   const toggle = document.querySelector('.menu-toggle');
@@ -213,6 +298,7 @@ const SITE = {
           const json = await res.json().catch(() => ({}));
           if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || res.statusText);
         }
+        track('lead');
         form.innerHTML = `<div class="formSuccess" role="status"><h3>Thanks, ${data.name.split(' ')[0].replace(/[<>&]/g, '')}!</h3><p>Your enquiry is on its way${SITE.emailjs && SITE.emailjs.replyTemplate ? ', and a confirmation email is heading to your inbox' : ''}. I'll get back to you within one working day. If it's urgent, message me on <a href="https://wa.me/${SITE.whatsapp.number}" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p></div>`;
       } catch {
         fail(`Sorry, the message couldn't be sent. Please email me at <a href="mailto:${SITE.email}">${SITE.email}</a> or message me on <a href="https://wa.me/${SITE.whatsapp.number}" target="_blank" rel="noopener noreferrer">WhatsApp</a>.`);
