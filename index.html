@@ -36,9 +36,11 @@
         <div class="sectionHeading" data-reveal>
           <p class="eyebrow">01 / SELECTED WORK</p>
           <h2 class="displayHeading" id="work-title">Selected <span class="outline">Projects</span></h2>
-          <p class="sectionIntro">A few recent client builds, from e-commerce websites to AI automation.</p>
+          <p class="sectionIntro">Recent client websites and mobile apps, from e-commerce stores to a ride-hailing app.</p>
         </div>
-        <div class="projectGrid twoCol" data-reveal="stagger">
+        <div class="categoryFilters" data-reveal role="group" aria-label="Filter projects by category"><button type="button" class="categoryButton" data-filter="all" aria-pressed="true" aria-controls="work-results">All</button><button type="button" class="categoryButton" data-filter="web" aria-pressed="false" aria-controls="work-results">Websites</button><button type="button" class="categoryButton" data-filter="apps" aria-pressed="false" aria-controls="work-results">Mobile Apps</button></div>
+        <p class="sr-only" role="status" id="project-status"></p>
+        <div class="projectGrid twoCol" id="work-results" data-reveal="stagger">
           <article class="project" data-category="web">
             <a class="projectCover" href="projects/nell-gwynne.html" tabindex="-1" aria-hidden="true"><div class="projectPreview projectShot"><img class="projectImage" src="assets/projects/nell-gwynne/desktop-720.webp" srcset="assets/projects/nell-gwynne/desktop-720.webp 720w, assets/projects/nell-gwynne/desktop.webp 1440w" sizes="(max-width: 767px) 88vw, (max-width: 900px) 44vw, (max-width: 1600px) 30vw, 480px" alt="Nell Gwynne preview" width="1440" height="810" loading="lazy" decoding="async"><span class="projectPhone" data-full="assets/projects/nell-gwynne/mobile-full.webp"><img src="assets/projects/nell-gwynne/mobile-300.webp" alt="" width="300" height="650" loading="lazy" decoding="async"></span></div></a>
             <div class="projectInfo">
@@ -48,19 +50,37 @@
               <a class="projectAction" href="projects/nell-gwynne.html" aria-label="View the Nell Gwynne project">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
             </div>
           </article>
+          <article class="project" data-category="apps">
+            <a class="projectCover" href="projects/tourch.html" tabindex="-1" aria-hidden="true"><div class="projectPreview projectShot"><img class="projectImage" src="assets/projects/tourch/desktop-720.webp" srcset="assets/projects/tourch/desktop-720.webp 720w, assets/projects/tourch/desktop.webp 1440w" sizes="(max-width: 767px) 88vw, (max-width: 900px) 44vw, (max-width: 1600px) 30vw, 480px" alt="Tourch app preview" width="1440" height="810" loading="lazy" decoding="async"><span class="projectPhone" data-full="assets/projects/tourch/mobile-full.webp"><img src="assets/projects/tourch/mobile-300.webp" alt="" width="300" height="650" loading="lazy" decoding="async"></span></div></a>
+            <div class="projectInfo">
+              <div class="projectMeta"><span>02 / Mobile App Development</span></div>
+              <h3 class="projectTitle">Tourch</h3>
+              <p class="projectDescription">A ride-hailing app for iOS and Android with live tracking, scheduled rides, a safety center and a driver mode.</p>
+              <a class="projectAction" href="projects/tourch.html" aria-label="View the Tourch project">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+          </article>
           <article class="project" data-category="web">
             <a class="projectCover" href="projects/hocl-labs.html" tabindex="-1" aria-hidden="true"><div class="projectPreview projectShot"><img class="projectImage" src="assets/projects/hocl-labs/desktop-720.webp" srcset="assets/projects/hocl-labs/desktop-720.webp 720w, assets/projects/hocl-labs/desktop.webp 1440w" sizes="(max-width: 767px) 88vw, (max-width: 900px) 44vw, (max-width: 1600px) 30vw, 480px" alt="HOCL Labs preview" width="1440" height="810" loading="lazy" decoding="async"><span class="projectPhone" data-full="assets/projects/hocl-labs/mobile-full.webp" data-video="assets/projects/hocl-labs/mobile.mp4"><img src="assets/projects/hocl-labs/mobile-300.webp" alt="" width="300" height="650" loading="lazy" decoding="async"></span></div></a>
             <div class="projectInfo">
-              <div class="projectMeta"><span>02 / Web Design &amp; Development</span></div>
+              <div class="projectMeta"><span>03 / Web Design &amp; Development</span></div>
               <h3 class="projectTitle">HOCL Labs</h3>
               <p class="projectDescription">A skincare e-commerce website with a cloud-scene hero, product shop, articles and a cart.</p>
               <a class="projectAction" href="projects/hocl-labs.html" aria-label="View the HOCL Labs project">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
             </div>
           </article>
+          <article class="project" data-category="apps">
+            <a class="projectCover" href="projects/alter-academy.html" tabindex="-1" aria-hidden="true"><div class="projectPreview projectShot"><img class="projectImage" src="assets/projects/alter-academy/desktop-720.webp" srcset="assets/projects/alter-academy/desktop-720.webp 720w, assets/projects/alter-academy/desktop.webp 1440w" sizes="(max-width: 767px) 88vw, (max-width: 900px) 44vw, (max-width: 1600px) 30vw, 480px" alt="Alter Academy app preview" width="1440" height="810" loading="lazy" decoding="async"><span class="projectPhone" data-full="assets/projects/alter-academy/mobile-full.webp"><img src="assets/projects/alter-academy/mobile-300.webp" alt="" width="300" height="650" loading="lazy" decoding="async"></span></div></a>
+            <div class="projectInfo">
+              <div class="projectMeta"><span>04 / Mobile App Development</span></div>
+              <h3 class="projectTitle">Alter Academy</h3>
+              <p class="projectDescription">An iOS app for auto locksmiths with video training, a job CRM with invoices, lock pick search and a community.</p>
+              <a class="projectAction" href="projects/alter-academy.html" aria-label="View the Alter Academy project">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+          </article>
           <article class="project" data-category="web">
             <a class="projectCover" href="projects/sitara-builders.html" tabindex="-1" aria-hidden="true"><div class="projectPreview projectShot"><img class="projectImage" src="assets/projects/sitara-builders/desktop-720.webp" srcset="assets/projects/sitara-builders/desktop-720.webp 720w, assets/projects/sitara-builders/desktop.webp 1440w" sizes="(max-width: 767px) 88vw, (max-width: 900px) 44vw, (max-width: 1600px) 30vw, 480px" alt="Sitara Builders preview" width="1440" height="810" loading="lazy" decoding="async"><span class="projectPhone" data-full="assets/projects/sitara-builders/mobile-full.webp"><img src="assets/projects/sitara-builders/mobile-300.webp" alt="" width="300" height="650" loading="lazy" decoding="async"></span></div></a>
             <div class="projectInfo">
-              <div class="projectMeta"><span>03 / Web Design &amp; Development</span></div>
+              <div class="projectMeta"><span>05 / Web Design &amp; Development</span></div>
               <h3 class="projectTitle">Sitara Builders</h3>
               <p class="projectDescription">A real estate website for a Pakistani property builder with property search, featured listings and buy/rent filters.</p>
               <a class="projectAction" href="projects/sitara-builders.html" aria-label="View the Sitara Builders project">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
@@ -69,7 +89,7 @@
           <article class="project" data-category="web">
             <a class="projectCover" href="projects/uzmesh.html" tabindex="-1" aria-hidden="true"><div class="projectPreview projectShot"><img class="projectImage" src="assets/projects/uzmesh/desktop-720.webp" srcset="assets/projects/uzmesh/desktop-720.webp 720w, assets/projects/uzmesh/desktop.webp 1440w" sizes="(max-width: 767px) 88vw, (max-width: 900px) 44vw, (max-width: 1600px) 30vw, 480px" alt="Uzmesh preview" width="1440" height="810" loading="lazy" decoding="async"><span class="projectPhone" data-full="assets/projects/uzmesh/mobile-full.webp"><img src="assets/projects/uzmesh/mobile-300.webp" alt="" width="300" height="650" loading="lazy" decoding="async"></span></div></a>
             <div class="projectInfo">
-              <div class="projectMeta"><span>04 / Web Design &amp; Development</span></div>
+              <div class="projectMeta"><span>06 / Web Design &amp; Development</span></div>
               <h3 class="projectTitle">Uzmesh</h3>
               <p class="projectDescription">A WordPress fashion e-commerce store blending Eastern and Western aesthetics with online ordering.</p>
               <a class="projectAction" href="projects/uzmesh.html" aria-label="View the Uzmesh project">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
@@ -78,6 +98,7 @@
         </div>
         <div class="viewAll" data-reveal><a class="projectAction" href="projects.html">View all projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
       </section>
+
 
       <section class="testimonials" aria-labelledby="testimonials-title" data-header-dark>
         <div class="shell">
@@ -132,15 +153,15 @@
           <div class="aboutGrid" data-reveal="stagger">
             <div class="aboutMain">
               <h2 class="aboutHeading" id="about-title">About<span class="outline">Me</span></h2>
-              <p class="aboutCopy">I'm Fahad, a full stack developer focused on web development. Over the past 3+ years I've delivered 20+ client projects: fast, animated websites and online stores, web and mobile apps, custom software, and AI automations built with n8n and LangGraph. I take each project from the first conversation through design, build and launch.</p>
+              <p class="aboutCopy">I'm Fahad, a full stack developer focused on web and app development. Over the past 4+ years I've delivered 30+ client projects: fast, animated websites and online stores, web and mobile apps, custom software, and AI automations built with n8n and LangGraph. I take each project from the first conversation through design, build and launch.</p>
               <a class="aboutCta" href="about.html">More About Me<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
             </div>
             <figure class="aboutPortrait">
               <img class="aboutPortraitImage" src="assets/about.webp" srcset="assets/about-640.webp 640w, assets/about.webp 1254w" sizes="(max-width: 900px) 84vw, (max-width: 1100px) 34vw, 420px" alt="Fahad, full stack developer" width="1254" height="1254" loading="lazy" decoding="async">
             </figure>
             <dl class="aboutStats">
-              <div class="aboutStat"><dt class="aboutStatValue">3+</dt><dd class="aboutStatLabel">Years of Experience</dd></div>
-              <div class="aboutStat"><dt class="aboutStatValue">20+</dt><dd class="aboutStatLabel">Projects Delivered</dd></div>
+              <div class="aboutStat"><dt class="aboutStatValue">4+</dt><dd class="aboutStatLabel">Years of Experience</dd></div>
+              <div class="aboutStat"><dt class="aboutStatValue">30+</dt><dd class="aboutStatLabel">Projects Delivered</dd></div>
               <div class="aboutStat"><dt class="aboutStatValue">3</dt><dd class="aboutStatLabel">Disciplines: Web, Apps &amp; Automation</dd></div>
               <div class="aboutStat aboutStatPlace">
                 <dt><svg class="aboutPin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="sr-only">Location</span></dt>
