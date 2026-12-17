@@ -762,10 +762,6 @@ button{font:inherit;color:inherit;background:none}
   /* reading progress line */
   body:before{content:"";position:fixed;top:0;left:0;right:0;z-index:40;height:2px;background:#ed4b7b;transform-origin:0 50%;transform:scaleX(0);animation:progressGrow linear both;animation-timeline:scroll(root)}
   @keyframes progressGrow{to{transform:scaleX(1)}}
-
-  /* gentle parallax inside screenshots */
-  .projectShot .projectImage,.showcaseImage{scale:1.1;animation:imgDrift linear both;animation-timeline:view();animation-range:cover}
-  @keyframes imgDrift{from{translate:0 -4.5%}to{translate:0 4.5%}}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -774,7 +770,7 @@ button{font:inherit;color:inherit;background:none}
   .readFill .rw{color:inherit}
   .magnetic{translate:none!important}
   .viewCursor{display:none}
-  body:before,.projectShot .projectImage,.showcaseImage{animation:none!important}
+  body:before{animation:none!important}
   ::view-transition-old(root),::view-transition-new(root){animation:none!important}
 }
 @media (prefers-reduced-motion:reduce){
